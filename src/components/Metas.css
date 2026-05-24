@@ -1,0 +1,174 @@
+.tela-metas {
+    width: 100%;
+    max-width: 900px;
+}
+
+.lista-metas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.meta-card-novo {
+    background-color: #1a1a1a;
+    border: 1px solid #bc84ee;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.meta-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meta-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-box-meta {
+    background-color: #2a2a2a;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meta-identificacao h3 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.meta-acoes-topo {
+    display: flex;
+    gap: 10px;
+}
+
+.meta-progresso-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-container-meta {
+    flex: 1;
+    height: 12px;
+    background-color: #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill-meta {
+    height: 100%;
+    background: linear-gradient(90deg, #bc84ee, #6a2c91);
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out;
+}
+
+.meta-percentage-texto {
+    font-weight: 600;
+    color: #bc84ee;
+    font-size: 16px;
+    min-width: 45px;
+    text-align: right;
+}
+
+.meta-detalhes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    background-color: #222;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.meta-detalhe-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detalhe-label {
+    font-size: 12px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detalhe-valor {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.detalhe-valor.destaque {
+    color: #bc84ee;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+    .meta-card-novo {
+        padding: 16px;
+        gap: 15px;
+    }
+
+    .meta-cabecalho {
+        flex-wrap: nowrap;
+    }
+
+    .meta-identificacao {
+        gap: 10px;
+    }
+
+    .icon-box-meta {
+        padding: 8px;
+    }
+
+    .icon-box-meta svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .meta-identificacao h3 {
+        font-size: 16px;
+    }
+
+    .meta-acoes-topo {
+        gap: 6px;
+    }
+
+    .meta-acoes-topo .btn-acao {
+        width: 32px;
+        height: 32px;
+    }
+
+    .progress-container-meta {
+        height: 10px;
+    }
+
+    .meta-percentage-texto {
+        font-size: 14px;
+        min-width: 35px;
+    }
+
+    .meta-detalhes-grid {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .detalhe-label {
+        font-size: 10px;
+    }
+
+    .detalhe-valor {
+        font-size: 12px;
+    }
+}

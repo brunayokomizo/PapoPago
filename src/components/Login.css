@@ -1,0 +1,120 @@
+.tela-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-principal);
+}
+
+.login-box {
+    background-color: var(--bg-escuro);
+    border: 1px solid var(--borda-escura);
+    border-radius: 24px;
+    padding: 50px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--texto-claro);
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+}
+
+.login-logo .verde {
+    color: var(--verde-neon);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    color: var(--texto-cinza);
+}
+
+.login-input {
+    width: 100%;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 25px;
+    padding: 16px 20px 16px 50px;
+    color: var(--texto-claro);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.login-input:focus {
+    border-color: var(--verde-neon);
+    box-shadow: 0 0 10px rgba(161, 245, 44, 0.2);
+}
+
+.login-input:focus+.input-icon,
+.input-wrapper:focus-within .input-icon {
+    color: var(--verde-neon);
+}
+
+.esqueci-senha {
+    text-align: right;
+    margin-top: -10px;
+}
+
+.esqueci-senha a {
+    color: var(--texto-cinza);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.esqueci-senha a:hover {
+    color: var(--verde-neon);
+}
+
+.btn-entrar {
+    background-color: var(--verde-neon);
+    color: var(--bg-escuro);
+    border: none;
+    padding: 16px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.btn-entrar:hover {
+    background-color: var(--verde-hover);
+}
+
+.login-footer {
+    margin-top: 30px;
+    color: var(--texto-cinza);
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: var(--verde-neon);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}

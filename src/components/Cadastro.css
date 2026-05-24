@@ -1,0 +1,77 @@
+.tela-cadastro {
+    width: 100%;
+    max-width: 900px;
+    padding-top: 20px;
+}
+
+.titulo-tela {
+    color: var(--verde-neon);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.input-group label {
+    color: var(--verde-neon);
+    font-size: 14px;
+}
+
+.input-group input {
+    background-color: #1a1a1a;
+    border: 1px solid var(--verde-neon);
+    border-radius: 25px;
+    padding: 16px 20px;
+    color: var(--texto-claro);
+    font-size: 16px;
+    outline: none;
+    transition: box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 10px rgba(161, 245, 44, 0.2);
+}
+
+.linha-dupla {
+    display: flex;
+    gap: 40px;
+}
+
+.meio-width {
+    width: calc(50% - 20px);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 40px;
+}
+
+.btn-salvar {
+    background-color: #2b5015;
+    border: 1px solid var(--verde-neon);
+    color: var(--texto-claro);
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-salvar:hover {
+    background-color: var(--verde-neon);
+    color: var(--bg-escuro);
+}

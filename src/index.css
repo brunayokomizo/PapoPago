@@ -1,0 +1,26 @@
+/* Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-escuro: #161616; /* Sidebar */
+  --bg-principal: #1f1f1f; /* Cor do fundo  */
+  --verde-neon: #a1f52c; /*  botões e logo */
+  --verde-hover: #8be01d; /* cliques */
+  --texto-claro: #f5f5f5;
+  --texto-cinza: #8c8c8c;
+  --borda-escura: #2a2a2a;
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-claro);
+  -webkit-font-smoothing: antialiased;
+}
+
+  

@@ -1,0 +1,29 @@
+.robot-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999; /* Garante que fica por cima de tudo */
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.robot-container:hover {
+  transform: scale(1.1); /* Dá um leve pulinho quando passa o mouse */
+}
+
+.robot-circle {
+  width: 60px;
+  height: 60px;
+  background-color: var(--verde-neon);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(161, 245, 44, 0.4);
+}
+
+.robot-circle i {
+  color: #000;
+  font-size: 28px;
+}
+
