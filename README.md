@@ -1,16 +1,58 @@
-# React + Vite
+# 🚀 PapoPago - Fintech App (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bem-vindo ao repositório Frontend do **PapoPago**, uma aplicação moderna de gestão financeira (Fintech) desenvolvida em React JS, com foco em uma experiência de usuário (UX/UI) de alta qualidade, componentização e consumo de APIs REST.
 
-Currently, two official plugins are available:
+## 📋 Requisitos Atendidos
+- [x] Estrutura do projeto com componentização.
+- [x] Navegação SPA utilizando `react-router-dom`.
+- [x] Utilização de estado (Hooks) nas telas e gráficos.
+- [x] Páginas de Autenticação (Login) e Erro 404 Personalizada.
+- [x] Telas de CRUD para 4 Entidades (Recebimentos, Despesas, Investimentos e Metas).
+- [x] Arquitetura base via `Axios` pronta para consumo da API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 💻 Tecnologias Utilizadas
+* **React JS** (Vite)
+* **CSS3** (Variáveis Globais e Flexbox/Grid)
+* **React Router Dom** (Navegação SPA)
+* **Recharts** (Gráficos Dinâmicos em Donut)
+* **Lucide React** (Iconografia)
+* **Axios** (Cliente HTTP)
 
-## React Compiler
+## ⚙️ Instruções de Inicialização (Como rodar o projeto)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Inicializando o Frontend (React)
+Certifique-se de ter o **Node.js** instalado na sua máquina.
 
-## Expanding the ESLint configuration
+1. Abra o terminal e navegue até a pasta do projeto frontend (`papopago-web`).
+2. Instale as dependências executando o comando:
+   ```bash
+   npm install
+   Inicie o servidor de desenvolvimento:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Bash
+npm run dev
+
+O aplicativo estará disponível no navegador através do endereço (geralmente http://localhost:5173).
+
+2. Inicializando o Backend (Java / Spring Boot)
+Importe a pasta do backend na sua IDE preferida (Eclipse, IntelliJ ou VS Code).
+
+Certifique-se de configurar as credenciais do banco de dados no arquivo application.properties.
+
+Atualize as dependências do Maven (mvn clean install).
+
+Rode a classe principal PapoPagoApplication.java.
+
+A API estará rodando por padrão na porta 8080.
+
+(Nota: Certifique-se de inserir a URL do backend local no arquivo src/services/api.js do frontend).
+
+🔐 Dados de Autenticação para Teste
+Utilize as credenciais abaixo para testar a tela de login:
+
+E-mail: --------
+
+Senha: --------
+
+
+### Acabamos! 🎉
