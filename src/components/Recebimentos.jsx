@@ -1,47 +1,59 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Plus, Briefcase, Code, PiggyBank, Pencil, Trash2, RefreshCw } from 'lucide-react';
+import { Search, Plus, TrendingUp, Pencil, Trash2, RefreshCw } from 'lucide-react';
+import { listarTransacoes, deletarTransacao } from '../services/transacaoService';
 import './Recebimentos.css';
 
 export function Recebimentos() {
     const navigate = useNavigate();
     const [atualizandoId, setAtualizandoId] = useState(null);
+    const [transacoes, setTransacoes] = useState([]);
+    const [busca, setBusca] = useState('');
 
-    const [listaRecebimentos] = useState([
-        { id: 1, nome: "SALÁRIO", tipo: "Emprego", valor: "2300,00", data: "05/03/2026", cor: "#a1f52c", icone: "Briefcase" },
-        { id: 2, nome: "FREELANCER", tipo: "Freelancer", valor: "500,00", data: "02/03/2026", cor: "#3b82f6", icone: "Code" },
-        { id: 3, nome: "INVEST B3", tipo: "Investimento", valor: "100,00", data: "25/02/2026", cor: "#f5a623", icone: "PiggyBank" }
-    ]);
+    const carregarDados = async () => {
+        try {
+            const response = await listarTransacoes();
+            const dadosDoBanco = response.data || [];
+            const apenasReceitas = dadosDoBanco.filter(t => t.categoria?.id === 20);
 
-    const renderIcone = (iconeNome, cor) => {
-        switch (iconeNome) {
-            case "Briefcase": return <Briefcase size={24} color={cor} />;
-            case "Code": return <Code size={24} color={cor} />;
-            case "PiggyBank": return <PiggyBank size={24} color={cor} />;
-            default: return <Briefcase size={24} color={cor} />;
+            setTransacoes(apenasReceitas);
+        } catch (error) {
+            console.error("Erro ao carregar transações:", error);
         }
     };
 
-    const handleAtualizar = (e, id) => {
-        if (e) { e.preventDefault(); e.stopPropagation(); }
+    useEffect(() => {
+        carregarDados();
+    }, []);
+
+    const handleAtualizar = (id) => {
         setAtualizandoId(id);
-        setTimeout(() => setAtualizandoId(null), 1000);
+        carregarDados();
+        setTimeout(() => {
+            setAtualizandoId(null);
+        }, 1000);
     };
 
-    const handleEditar = (e, item) => {
-        if (e) { e.preventDefault(); e.stopPropagation(); }
-        navigate(`/app/editar-lancamento/${item.id}`, { state: { dados: item } });
+    const handleEditar = (t) => {
+        navigate(`/app/editar-lancamento/${t.id}`, { state: { dadosDaTransacao: t } });
     };
+
+    const handleExcluir = async (id) => {
+        await deletarTransacao(id);
+        carregarDados();
+    };
+
+    const total = transacoes.reduce((acc, t) => acc + (t.valor || 0), 0);
 
     return (
         <div className="tela-recebimentos">
             <header className="header-padrao">
-                <h1 className="titulo-tela" style={{ color: '#a1f52c' }}>Recebimentos</h1>
+                <h1 className="titulo-tela" style={{ color: '#ADFF2F' }}>Recebimentos</h1>
                 <button
-                    type="button"
                     className="btn-adicionar-padrao"
-                    onClick={() => navigate('/app/novo-lancamento')}
                     title="Adicionar Recebimento"
+                    style={{ backgroundColor: '#ADFF2F' }}
+                    onClick={() => navigate('/app/novo-lancamento')}
                 >
                     <Plus size={24} color="#161616" />
                 </button>
@@ -50,14 +62,18 @@ export function Recebimentos() {
             <div className="cards-container-desktop">
                 <div className="card-verde">
                     <p>RECEBIDO (MÊS)</p>
-                    <h2>R$ 2.900,00</h2>
+                    <h2>R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h2>
                 </div>
 
                 <div className="card-busca-verde">
                     <label>LOCALIZAR</label>
                     <div className="busca-input-container-verde">
-                        <input type="text" />
-                        <Search size={20} color="#a1f52c" />
+                        <input
+                            type="text"
+                            value={busca}
+                            onChange={(e) => setBusca(e.target.value)}
+                        />
+                        <Search size={20} color="#ADFF2F" />
                     </div>
                 </div>
             </div>
@@ -65,50 +81,56 @@ export function Recebimentos() {
             <div className="lista-container-verde">
                 <h3 className="lista-titulo">Últimos Lançamentos</h3>
 
-                { }
-                {listaRecebimentos.map((item) => (
-                    <div key={item.id} className="lancamento-item">
-                        <div className="lancamento-info">
-                            <div className="icon-box">
-                                {renderIcone(item.icone, item.cor)}
+                {transacoes.length > 0 ? (
+                    transacoes.map((t) => (
+                        <div key={t.id} className="lancamento-item">
+                            <div className="lancamento-info">
+                                <TrendingUp size={24} color="#ADFF2F" />
+                                <div className="lancamento-textos">
+                                    <h4 style={{ color: '#ADFF2F' }}>
+                                        {t.descricao ? t.descricao.toUpperCase() : 'RECEITA'}
+                                    </h4>
+                                    <p>Receita</p>
+                                </div>
                             </div>
-                            <div className="lancamento-textos">
-                                <h4 style={{ color: item.cor }}>{item.nome}</h4>
-                                <p>{item.tipo}</p>
+
+                            <div className="lancamento-valores">
+                                <h4>R$ {t.valor ? t.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '0,00'}</h4>
+                                <p>{t.data}</p>
+                            </div>
+
+                            <div className="lancamento-acoes">
+                                <button
+                                    className="btn-acao btn-atualizar"
+                                    title="Atualizar"
+                                    onClick={() => handleAtualizar(t.id)}
+                                >
+                                    <RefreshCw size={18} className={atualizandoId === t.id ? "icone-girando" : ""} />
+                                </button>
+
+                                <button
+                                    className="btn-acao btn-editar"
+                                    title="Editar"
+                                    onClick={() => handleEditar(t)}
+                                >
+                                    <Pencil size={18} />
+                                </button>
+
+                                <button
+                                    className="btn-acao btn-excluir"
+                                    title="Excluir"
+                                    onClick={() => handleExcluir(t.id)}
+                                >
+                                    <Trash2 size={18} />
+                                </button>
                             </div>
                         </div>
-                        <div className="lancamento-valores">
-                            <h4>R$ {item.valor}</h4>
-                            <p>{item.data}</p>
-                        </div>
-
-                        { }
-                        <div className="lancamento-acoes">
-                            <button
-                                type="button"
-                                className="btn-acao btn-atualizar"
-                                title="Atualizar"
-                                onClick={(e) => handleAtualizar(e, item.id)}
-                            >
-                                <RefreshCw size={18} className={atualizandoId === item.id ? "icone-girando" : ""} />
-                            </button>
-
-                            <button
-                                type="button"
-                                className="btn-acao btn-editar"
-                                title="Editar"
-                                onClick={(e) => handleEditar(e, item)}
-                            >
-                                <Pencil size={18} />
-                            </button>
-
-                            <button type="button" className="btn-acao btn-excluir" title="Excluir">
-                                <Trash2 size={18} />
-                            </button>
-                        </div>
-                    </div>
-                ))}
-
+                    ))
+                ) : (
+                    <p style={{ color: '#888', textAlign: 'center', padding: '20px 0' }}>
+                        Nenhuma receita encontrada.
+                    </p>
+                )}
             </div>
         </div>
     );

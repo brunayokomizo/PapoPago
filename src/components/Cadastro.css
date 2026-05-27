@@ -75,3 +75,13 @@
     background-color: var(--verde-neon);
     color: var(--bg-escuro);
 }
+
+.subtitulo-tela {
+    color: #ffffff;
+    font-size: 18px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 10px;
+    font-weight: 500;
+}

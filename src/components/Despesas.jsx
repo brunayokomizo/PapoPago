@@ -1,119 +1,114 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Plus, ShoppingCart, Pill, Car, Pencil, Trash2, RefreshCw } from 'lucide-react';
+import { listarTransacoes, deletarTransacao } from '../services/transacaoService';
 import './Despesas.css';
 
 export function Despesas() {
     const navigate = useNavigate();
-
+    const [transacoes, setTransacoes] = useState([]);
     const [atualizandoId, setAtualizandoId] = useState(null);
 
-    const [listaDeDespesas, setListaDeDespesas] = useState([
-        { id: 1, nome: "MERCADO", categoria: "Alimentação", valor: "400,00", data: "05/03/2026" },
-        { id: 2, nome: "FARMÁCIA", categoria: "Saúde", valor: "100,00", data: "02/03/2026" },
-        { id: 3, nome: "UBER", categoria: "Transporte", valor: "150,00", data: "25/02/2026" }
-    ]);
-
-    const renderIcone = (nome) => {
-        switch (nome) {
-            case "MERCADO": return <ShoppingCart size={24} color="#ff4d4d" />;
-            case "FARMÁCIA": return <Pill size={24} color="#ff4d4d" />;
-            case "UBER": return <Car size={24} color="#ff4d4d" />;
-            default: return <ShoppingCart size={24} color="#ff4d4d" />;
+    const carregarDados = async () => {
+        try {
+            const response = await listarTransacoes();
+            const filtradas = response.data.filter(t => t.categoria?.id === 21);
+            setTransacoes(filtradas);
+        } catch (error) {
+            console.error("Erro ao carregar despesas:", error);
         }
+    };
+
+    useEffect(() => {
+        carregarDados();
+    }, []);
+
+    const renderIcone = (descricao) => {
+        const desc = descricao?.toUpperCase() || "";
+        if (desc.includes("MERCADO")) return <ShoppingCart size={24} color="#ff4d4d" />;
+        if (desc.includes("FARMÁCIA") || desc.includes("REMEDIO")) return <Pill size={24} color="#ff4d4d" />;
+        if (desc.includes("UBER") || desc.includes("GASOLINA")) return <Car size={24} color="#ff4d4d" />;
+        return <ShoppingCart size={24} color="#ff4d4d" />;
     };
 
     const handleAtualizar = (id) => {
         setAtualizandoId(id);
-        setTimeout(() => {
-            setAtualizandoId(null);
-        }, 1000);
+        carregarDados();
+        setTimeout(() => setAtualizandoId(null), 1000);
     };
 
-    const handleEditar = (despesa) => {
-        navigate(`/app/editar-despesa/${despesa.id}`, { state: { dadosDaDespesa: despesa } });
+    const handleExcluir = async (id) => {
+        if (window.confirm("Deseja excluir esta despesa?")) {
+            await deletarTransacao(id);
+            carregarDados();
+        }
     };
+
+    const totalDespesas = transacoes.reduce((acc, t) => acc + (t.valor || 0), 0);
 
     return (
         <div className="tela-despesas">
-
-            { }
             <header className="header-padrao">
                 <h1 className="titulo-tela" style={{ color: '#ff4d4d' }}>Despesas</h1>
                 <button
                     className="btn-adicionar-padrao"
                     onClick={() => navigate('/app/novo-lancamento')}
-                    title="Adicionar Despesa"
                     style={{ backgroundColor: '#ff4d4d' }}
                 >
                     <Plus size={24} color="#161616" />
                 </button>
             </header>
 
-            { }
             <div className="cards-container-desktop">
                 <div className="card-vermelho">
                     <p>RETIRADA (MÊS)</p>
-                    <h2>R$ 650,00</h2>
+                    <h2>R$ {totalDespesas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h2>
                 </div>
 
                 <div className="card-busca-vermelho">
                     <label>LOCALIZAR</label>
                     <div className="busca-input-container-vermelho">
-                        <input type="text" />
+                        <input type="text" placeholder="Pesquisar..." />
                         <Search size={20} color="#ff4d4d" />
                     </div>
                 </div>
             </div>
 
-            { }
             <div className="lista-container-vermelha">
                 <h3 className="lista-titulo">Últimas Retiradas</h3>
 
-                { }
-                {listaDeDespesas.map((despesa) => (
-                    <div key={despesa.id} className="lancamento-item">
-
+                {transacoes.map((t) => (
+                    <div key={t.id} className="lancamento-item">
                         <div className="lancamento-info">
                             <div className="icon-box">
-                                {renderIcone(despesa.nome)}
+                                {renderIcone(t.descricao)}
                             </div>
                             <div className="lancamento-textos">
-                                <h4 style={{ color: '#ff4d4d' }}>{despesa.nome}</h4>
-                                <p>{despesa.categoria}</p>
+                                <h4 style={{ color: '#ff4d4d' }}>{t.descricao?.toUpperCase()}</h4>
+                                <p>Despesa</p>
                             </div>
                         </div>
 
                         <div className="lancamento-valores">
-                            <h4>R$ {despesa.valor}</h4>
-                            <p>{despesa.data}</p>
+                            <h4>R$ {t.valor?.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h4>
+                            <p>{t.data}</p>
                         </div>
 
                         <div className="lancamento-acoes">
-                            <button
-                                className="btn-acao btn-atualizar"
-                                title="Atualizar"
-                                onClick={() => handleAtualizar(despesa.id)}
-                            >
-                                <RefreshCw size={18} className={atualizandoId === despesa.id ? "icone-girando" : ""} />
+                            <button className="btn-acao" onClick={() => handleAtualizar(t.id)}>
+                                <RefreshCw size={18} className={atualizandoId === t.id ? "icone-girando" : ""} />
                             </button>
 
-                            <button
-                                className="btn-acao btn-editar"
-                                title="Editar"
-                                onClick={() => handleEditar(despesa)}
-                            >
+                            <button className="btn-acao" onClick={() => navigate(`/app/editar-despesa/${t.id}`)}>
                                 <Pencil size={18} />
                             </button>
 
-                            <button className="btn-acao btn-excluir" title="Excluir">
+                            <button className="btn-acao" onClick={() => handleExcluir(t.id)}>
                                 <Trash2 size={18} />
                             </button>
                         </div>
-
                     </div>
                 ))}
-
             </div>
         </div>
     );
