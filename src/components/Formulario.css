@@ -1,143 +1,166 @@
-.tela-formulario-container {
+/* Mantemos o container base igual */
+.tela-formulario {
     width: 100%;
-    max-width: 800px;
-    margin: 40px auto;
-    display: flex;
-    flex-direction: column;
+    max-width: 850px;
+    margin: 0 auto;
+    color: #fff;
+    font-family: sans-serif;
+    padding: 20px;
     box-sizing: border-box;
 }
 
-.formulario-header {
+/* --- CABEÇALHO --- */
+.header-formulario {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
     margin-bottom: 30px;
 }
 
-.btn-voltar {
-    background-color: transparent;
-    border: 1px solid #333;
-    width: 45px;
-    height: 45px;
-    border-radius: 12px;
+/* --- SUPER FIX BOTÃO VOLTAR (Aumentando Especificidade) --- */
+.tela-formulario .header-formulario button.btn-voltar {
+    background-color: #2a2a2a !important; /* Fundo cinza escuro visível */
+    background: #2a2a2a !important;
+    border: 1px solid #444 !important;
+    border-radius: 12px !important;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.2s ease;
+    padding: 0 !important; /* Garante o ícone centralizado */
 }
 
-.btn-voltar svg {
-    stroke: #ffffff !important;
-    transition: 0.2s;
+/* Força a cor do ícone SVG da Lucide (neon green) */
+.tela-formulario .header-formulario button.btn-voltar svg {
+    color: #ADFF2F !important;
+    stroke: #ADFF2F !important; /* Importante para ícones lucide */
 }
 
-.btn-voltar:hover {
-    border-color: #ffffff;
+.tela-formulario .header-formulario button.btn-voltar:hover {
+    background-color: #3a3a3a !important;
+    border-color: #ADFF2F !important;
 }
 
-.btn-voltar:hover svg {
-    stroke: #ffffff !important;
-}
-
-.titulo-formulario {
-    color: #a1f52c;
-    margin: 0;
+.header-formulario h1 {
+    color: #ADFF2F !important; /* neon theme */
     font-size: 28px;
+    margin: 0;
+    font-weight: 600;
 }
 
-.formulario-box {
+/* --- CARD DO FORMULÁRIO --- */
+.card-formulario {
     background-color: #1a1a1a;
     border: 1px solid #333;
-    border-radius: 20px;
-    padding: 40px;
+    border-radius: 16px;
+    padding: 35px;
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    box-sizing: border-box;
+    gap: 25px;
 }
 
-.form-group {
+/* Layout dos grupos permanece igual */
+.input-row {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    gap: 30px;
+}
+
+.input-row .input-group {
     flex: 1;
 }
 
-.form-group label {
-    color: #a1f52c;
-    font-size: 15px;
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    color: #aaa !important; /* distinta para o label */
+    font-size: 13px;
     font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.form-group input,
-.form-group select {
-    border: none;
-    border-bottom: 1px solid #a1f52c;
-    background: transparent;
-    color: #fff;
-    padding: 10px 0;
-    outline: none;
-    font-size: 18px;
-    width: 100%;
-    box-sizing: border-box;
-    cursor: pointer;
+/* --- SUPER FIX INPUTS (Opção Nuclear contra estilos globais) --- */
+.tela-formulario form.card-formulario .input-group input, 
+.tela-formulario form.card-formulario .input-group select {
+    background-color: transparent !important;
+    background: none !important;
+    background-image: none !important;
+    border-style: none !important; /* Desativa as bordas padrão */
+    border: none !important;
+    border-bottom: 1px solid #555 !important; /* Adiciona apenas a linha de baixo */
+    border-radius: 0 !important; /* Remove as caixas arredondadas dos estilos globais */
+    color: #fff !important; /* Força o texto branco */
+    font-size: 16px !important;
+    padding: 10px 0 !important;
+    outline: none !important;
+    box-shadow: none !important; /* Remove as sombras */
+    width: 100% !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none; /* Remove a estilização nativa */
 }
 
-.form-group select {
-    color-scheme: dark;
+/* Estado de foco do Input */
+.tela-formulario form.card-formulario .input-group input:focus,
+.tela-formulario form.card-formulario .input-group select:focus {
+    border-bottom: 2px solid #ADFF2F !important; /* Linha neon no foco */
 }
 
-.form-group select option {
+/* Estilização do Select para combinar com o tema Dark */
+.input-group select option {
     background-color: #1a1a1a;
     color: #fff;
-    padding: 10px;
 }
 
-.form-row {
-    display: flex;
-    gap: 30px;
-    width: 100%;
-}
-
-.btn-salvar-form {
-    background-color: #a1f52c;
-    width: 100%;
-    margin-top: 10px;
-    color: #161616;
-    padding: 16px;
-    font-weight: bold;
-    border-radius: 12px;
-    border: none;
+/* Estilização do ícone de calendário nativo */
+.input-group input[type="text"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.6;
     cursor: pointer;
+}
+
+/* --- BOTÃO SALVAR (Sem alterações pois parece correto) --- */
+.btn-salvar {
+    background-color: #f5f5f5;
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    font-size: 18px;
-    transition: 0.2s;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.2s ease;
 }
 
-.btn-salvar-form:hover {
-    opacity: 0.9;
+.btn-salvar:hover {
+    background-color: #ADFF2F;
+    color: #000;
+    transform: scale(0.99);
 }
 
+.btn-salvar:disabled {
+    background-color: #444;
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Media query igual */
 @media (max-width: 768px) {
-    .tela-formulario-container {
-        margin: 20px auto;
-    }
-
-    .formulario-box {
-        padding: 20px;
-        gap: 20px;
-    }
-
-    .form-row {
+    .input-row {
         flex-direction: column;
-        gap: 20px;
-    }
-
-    .titulo-formulario {
-        font-size: 22px;
+        gap: 25px;
     }
 }

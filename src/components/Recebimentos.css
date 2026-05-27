@@ -3,6 +3,29 @@
     max-width: 900px;
 }
 
+.header-padrao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.titulo-tela {
+    font-size: 32px;
+    margin: 0;
+}
+
+.btn-adicionar-padrao {
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
 .cards-container-desktop {
     display: flex;
     gap: 20px;
@@ -11,7 +34,7 @@
 
 .card-verde {
     background-color: #1a1a1a;
-    border: 1px solid #a1f52c;
+    border: 1px solid #ADFF2F;
     border-radius: 16px;
     padding: 24px;
     flex: 1;
@@ -35,7 +58,7 @@
 
 .card-busca-verde {
     background-color: #1a1a1a;
-    border: 1px solid #a1f52c;
+    border: 1px solid #ADFF2F;
     border-radius: 16px;
     padding: 24px;
     flex: 2;
@@ -54,7 +77,7 @@
 .busca-input-container-verde {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid #a1f52c;
+    border-bottom: 1px solid #ADFF2F;
     padding-bottom: 5px;
 }
 
@@ -70,7 +93,7 @@
 .lista-container-verde {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid #a1f52c;
+    border: 1px solid #ADFF2F;
     border-radius: 16px;
     padding: 24px;
     background-color: #1a1a1a;
@@ -78,7 +101,7 @@
 }
 
 .lista-container-verde h3.lista-titulo {
-    color: #a1f52c;
+    color: #ADFF2F;
     font-size: 18px;
     margin-top: 0;
     margin-bottom: 25px;
@@ -90,7 +113,6 @@
     align-items: center;
     padding: 20px 0;
     border-bottom: 1px solid #333;
-    position: relative;
 }
 
 .lancamento-item:last-child {
@@ -103,14 +125,6 @@
     align-items: center;
     gap: 15px;
     flex: 2;
-    pointer-events: none;
-}
-
-.icon-box {
-    background-color: #2a2a2a;
-    padding: 12px;
-    border-radius: 12px;
-    display: flex;
 }
 
 .lancamento-textos {
@@ -133,7 +147,6 @@
 .lancamento-valores {
     flex: 1;
     text-align: right;
-    pointer-events: none;
 }
 
 .lancamento-valores h4 {
@@ -154,9 +167,6 @@
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    position: relative;
-    z-index: 100;
-    pointer-events: auto;
 }
 
 .btn-acao {
@@ -173,33 +183,19 @@
     transition: 0.2s;
 }
 
-.btn-acao svg {
-    pointer-events: none;
-}
-
 .btn-acao:hover {
-    border-color: #a1f52c;
-    color: #a1f52c;
+    border-color: #ADFF2F;
+    color: #ADFF2F;
 }
 
-.btn-excluir:hover {
-    border-color: #ff4d4d;
-    color: #ff4d4d;
-}
-
-@keyframes girar {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
+@keyframes spin {
+    100% {
         transform: rotate(360deg);
     }
 }
 
 .icone-girando {
-    animation: girar 1s linear infinite;
-    color: #a1f52c !important;
+    animation: spin 1s linear infinite;
 }
 
 @media (max-width: 768px) {
@@ -212,5 +208,10 @@
     .lancamento-item {
         flex-wrap: wrap;
         gap: 15px;
+    }
+
+    .lancamento-acoes {
+        width: 100%;
+        justify-content: flex-start;
     }
 }

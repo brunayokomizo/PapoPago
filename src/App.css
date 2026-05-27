@@ -4,12 +4,18 @@
     --borda-escura: #333333;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
     background-color: var(--bg-escuro);
     color: #ffffff;
     font-family: sans-serif;
+    overflow-x: hidden;
+    width: 100vw;
 }
 
 .layout-wrapper {
@@ -17,6 +23,14 @@ body {
     min-height: 100vh;
     width: 100%;
     position: relative;
+    align-items: stretch;
+}
+
+.sidebar-container {
+    min-height: 100vh;
+    height: auto;
+    border-right: 1px solid var(--borda-escura);
+    background-color: var(--bg-escuro);
 }
 
 .conteudo-principal {
@@ -63,6 +77,16 @@ body {
     opacity: 0.9;
 }
 
+.tela-cadastro {
+    background-color: #121212 !important;
+    border: 1px solid #2a2a2a !important;
+    border-radius: 16px !important;
+    padding: 40px !important;
+    max-width: 650px !important;
+    margin: 40px auto !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
 @media (min-width: 769px) {
     .mobile-only {
         display: none !important;
@@ -72,20 +96,22 @@ body {
 @media (max-width: 768px) {
     .conteudo-principal {
         padding: 20px !important;
-        padding-top: 25px !important;
+        width: 100vw !important;
     }
 
     .header-padrao {
         padding-right: 60px !important;
         max-width: 100%;
-        display: flex !important;
-        align-items: center !important;
+    }
+
+    .btn-adicionar-padrao {
+        margin-right: 0 !important; 
     }
 
     .btn-hamburguer.mobile-only {
         display: flex !important;
         position: absolute !important;
-        top: 25px !important;
+        top: 20px !important; 
         right: 20px !important;
         width: 44px !important;
         height: 44px !important;
@@ -95,11 +121,34 @@ body {
         border-radius: 12px !important;
         align-items: center !important;
         justify-content: center !important;
-        z-index: 100 !important;
+        z-index: 10000 !important;
         cursor: pointer;
     }
 
     .btn-hamburguer.mobile-only svg {
         color: var(--verde-neon);
+    }
+
+    .sidebar-container {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 250px;
+        height: 100vh;
+        background-color: var(--bg-escuro);
+        border-right: 1px solid var(--verde-neon);
+        z-index: 9999;
+        transition: left 0.3s ease-in-out;
+    }
+
+    .sidebar-container.ativo {
+        left: 0;
+    }
+
+    .tela-cadastro {
+        padding: 25px !important;
+        margin: 20px auto !important;
+        width: 100% !important;
     }
 }
